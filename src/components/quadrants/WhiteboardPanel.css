@@ -1,0 +1,92 @@
+.wb-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  overflow: hidden;
+}
+
+/* Toolbar */
+.wb-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #1e293b;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  min-height: 48px;
+}
+
+.wb-tools { display: flex; gap: 3px; }
+.wb-tool-btn {
+  width: 30px; height: 30px;
+  border: none; border-radius: 6px;
+  background: rgba(255,255,255,0.1);
+  color: #fff; font-size: 14px;
+  cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.wb-tool-btn:hover       { background: rgba(255,255,255,0.2); }
+.wb-tool-btn--active     { background: #f97316; }
+
+.wb-colors { display: flex; gap: 4px; align-items: center; }
+.wb-color-btn {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.wb-color-btn:hover       { transform: scale(1.2); }
+.wb-color-btn--active     { border-color: #fff; transform: scale(1.25); }
+
+.wb-size-select {
+  padding: 3px 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 5px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 11px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+}
+.wb-size-select option { background: #1e293b; color: #fff; }
+
+.wb-actions { display: flex; gap: 4px; }
+.wb-action-btn {
+  width: 30px; height: 30px;
+  border: none; border-radius: 6px;
+  background: rgba(255,255,255,0.1);
+  font-size: 14px; cursor: pointer;
+  transition: background 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.wb-action-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* Socket status dot */
+.wb-socket-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-left: auto;
+  flex-shrink: 0;
+  cursor: help;
+}
+.wb-socket-dot--on  { background: #22c55e; box-shadow: 0 0 5px #22c55e; }
+.wb-socket-dot--off { background: #ef4444; }
+
+/* Canvas fills remaining space */
+.konvajs-content { display: block !important; }
+
+/* Student read-only */
+.wb-readonly-banner {
+  background: #1e3a5f;
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 5px 10px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+.wb-tool-btn--disabled { opacity: 0.35 !important; cursor: not-allowed !important; }

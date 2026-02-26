@@ -1,0 +1,58 @@
+/* ── Full-screen overlay — appended directly to document.body ── */
+/* position:fixed covers the entire viewport above everything     */
+.reaction-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;   /* clicks pass through to the app below */
+  overflow: hidden;
+  z-index: 99999;         /* above all panels, headers, modals    */
+}
+
+/* Each individual floating emoji */
+.reaction-float {
+  position: absolute;
+  bottom: 90px;           /* start just above the footer bar      */
+  font-size: 2.6rem;
+  line-height: 1;
+  animation: reactionFloatUp 3.5s ease-out forwards;
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes reactionFloatUp {
+  0%   { transform: translateY(0)       scale(1);   opacity: 1;   }
+  30%  { transform: translateY(-30vh)   scale(1.2); opacity: 1;   }
+  70%  { transform: translateY(-70vh)   scale(1.4); opacity: 0.7; }
+  100% { transform: translateY(-105vh)  scale(1.6); opacity: 0;   }
+}
+
+/* ── Reaction button bar (inside the footer) ── */
+.reaction-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.reaction-btn {
+  font-size: 1.3rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 4px 7px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+  line-height: 1;
+}
+
+.reaction-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.3);
+}
+
+.reaction-btn:active {
+  transform: scale(0.88);
+}

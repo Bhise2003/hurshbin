@@ -1,0 +1,467 @@
+/* ══════════════════════════════════════════════════════════════
+   LOGIN PAGE — FULL RESPONSIVE
+══════════════════════════════════════════════════════════════ */
+
+.lp-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #5a1a1a;
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+}
+
+/* Animated background blobs */
+.lp-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: blobFloat 8s ease-in-out infinite alternate;
+}
+.lp-blob--1 { width: 500px; height: 500px; background: rgba(249,115,22,0.18); bottom: -150px; left: -150px; animation-delay: 0s; }
+.lp-blob--2 { width: 350px; height: 350px; background: rgba(124,58,237,0.15); top: -80px;   right: -80px;  animation-delay: 2s; }
+.lp-blob--3 { width: 250px; height: 250px; background: rgba(249,115,22,0.1);  top: 50%;     left: 50%;     animation-delay: 4s; }
+@keyframes blobFloat {
+  from { transform: scale(1) translate(0, 0); }
+  to   { transform: scale(1.1) translate(20px, -20px); }
+}
+
+.lp-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Base card ── */
+.lp-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 36px 32px;
+  width: 100%;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ── Logo ── */
+.lp-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lp-logo--sm { margin-bottom: -8px; }
+.lp-logo-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SCREEN 1 — ROLE SELECT (LANDING)
+════════════════════════════════════════════════════════════ */
+.lp-card--landing {
+  max-width: 760px;
+  gap: 20px;
+}
+
+.lp-main-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  line-height: 1.25;
+}
+.lp-main-sub {
+  font-size: 14px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Role cards grid */
+.lp-role-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.lp-role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+}
+
+.lp-role-card--teacher:hover {
+  border-color: #f97316;
+  background: #fff7ed;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(249,115,22,0.18);
+}
+.lp-role-card--student:hover {
+  border-color: #7c3aed;
+  background: #faf5ff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(124,58,237,0.18);
+}
+
+.lp-role-card__icon { font-size: 38px; margin-bottom: 2px; }
+.lp-role-card__label {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e293b;
+}
+.lp-role-card--teacher .lp-role-card__label { color: #c2410c; }
+.lp-role-card--student .lp-role-card__label { color: #6d28d9; }
+
+.lp-role-card__desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.lp-role-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+}
+.lp-role-card__features span {
+  font-size: 11px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.lp-role-card__cta {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lp-role-card--teacher .lp-role-card__cta { color: #f97316; }
+.lp-role-card--student .lp-role-card__cta { color: #7c3aed; }
+
+.lp-footer-note {
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* ════════════════════════════════════════════════════════════
+   SCREEN 2 — REGISTER (TEACHER / STUDENT)
+════════════════════════════════════════════════════════════ */
+.lp-card--register {
+  max-width: 460px;
+  gap: 14px;
+  position: relative;
+}
+
+.lp-back-btn {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  transition: color 0.15s;
+}
+.lp-back-btn:hover { color: #1e293b; }
+
+/* Role badge */
+.lp-reg-badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  align-self: flex-start;
+}
+.lp-reg-badge--teacher { background: #fff7ed; color: #c2410c; border: 1.5px solid #fed7aa; }
+.lp-reg-badge--student { background: #faf5ff; color: #6d28d9; border: 1.5px solid #ddd6fe; }
+
+.lp-reg-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  width: 100%;
+}
+.lp-reg-sub {
+  font-size: 13px;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Perks list */
+.lp-reg-perks {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.lp-perk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #334155;
+  font-weight: 500;
+}
+.lp-perk-icon { font-size: 16px; flex-shrink: 0; }
+
+/* Error */
+.lp-error {
+  width: 100%;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  word-break: break-all;
+}
+
+/* Google button */
+.lp-google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.lp-google-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+.lp-google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.lp-spinner {
+  width: 18px; height: 18px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #f97316;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.lp-terms {
+  font-size: 11px;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+════════════════════════════════════════════════════════════ */
+
+/* Tablet (max 768px) */
+@media (max-width: 768px) {
+  .lp-card { padding: 28px 22px; border-radius: 16px; }
+  .lp-card--landing { max-width: 100%; }
+  .lp-main-title { font-size: 22px; }
+  .lp-role-cards { gap: 12px; }
+  .lp-role-card { padding: 18px 16px; gap: 6px; }
+  .lp-role-card__icon { font-size: 30px; }
+  .lp-role-card__label { font-size: 16px; }
+  .lp-role-card__features { display: none; }  /* hide on small tablet */
+  .lp-card--register { max-width: 100%; }
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .lp-page { padding: 12px; align-items: flex-start; padding-top: 24px; }
+  .lp-card { padding: 22px 18px; border-radius: 14px; gap: 12px; }
+  .lp-main-title { font-size: 20px; }
+  .lp-main-sub  { font-size: 13px; }
+  .lp-logo-text { font-size: 20px; }
+
+  /* Stack role cards vertically on mobile */
+  .lp-role-cards { grid-template-columns: 1fr; }
+  .lp-role-card {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 14px;
+  }
+  .lp-role-card__icon { font-size: 32px; flex-shrink: 0; }
+  .lp-role-card__body { display: flex; flex-direction: column; gap: 2px; }
+  .lp-role-card__label { font-size: 15px; }
+  .lp-role-card__desc  { font-size: 11px; }
+  .lp-role-card__features { display: none; }
+
+  .lp-reg-title { font-size: 19px; }
+  .lp-google-btn { font-size: 13px; padding: 11px 16px; }
+  .lp-reg-perks { padding: 12px 14px; }
+  .lp-perk { font-size: 12px; }
+}
+
+/* Very small phones (max 360px) */
+@media (max-width: 360px) {
+  .lp-card { padding: 18px 14px; }
+  .lp-main-title { font-size: 18px; }
+  .lp-role-card { padding: 12px 14px; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   TEACHER CODE VERIFICATION SCREEN
+════════════════════════════════════════════════════════════ */
+
+/* Security info box */
+.lp-security-box {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff7ed;
+  border: 1.5px solid #fed7aa;
+  border-radius: 12px;
+}
+.lp-security-box__icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.lp-security-box__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: #92400e;
+}
+.lp-security-box__text strong { font-size: 13px; color: #7c2d12; }
+
+/* Code input field */
+.lp-code-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lp-code-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #f97316;
+  letter-spacing: 0.8px;
+}
+.lp-code-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lp-code-input {
+  width: 100%;
+  padding: 12px 46px 12px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.lp-code-input:focus {
+  border-color: #f97316;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
+}
+.lp-code-input--error { border-color: #ef4444; background: #fff5f5; }
+.lp-code-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.lp-code-eye {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+.lp-code-eye:hover { opacity: 1; }
+
+/* Attempt dots */
+.lp-attempt-bar {
+  display: flex;
+  gap: 6px;
+  padding: 2px 0;
+}
+.lp-attempt-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  transition: background 0.2s;
+}
+.lp-attempt-dot--used { background: #ef4444; }
+
+/* Verify button */
+.lp-verify-btn {
+  width: 100%;
+  padding: 13px 20px;
+  background: linear-gradient(135deg, #f97316, #c2410c);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px rgba(249,115,22,0.35);
+}
+.lp-verify-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(249,115,22,0.45);
+}
+.lp-verify-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .lp-security-box { padding: 12px; gap: 10px; }
+  .lp-code-input { font-size: 14px; padding: 10px 42px 10px 12px; }
+  .lp-verify-btn { font-size: 14px; padding: 11px; }
+}

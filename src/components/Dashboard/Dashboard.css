@@ -1,0 +1,40 @@
+.dash {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  position: relative;
+  background: #e8edf5;
+}
+.dash--maximized {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.dash-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  padding: 3px 0 0;
+  user-select: none;
+}
+.react-grid-item { display: flex; flex-direction: column; }
+.react-grid-item > div { flex: 1; min-height: 0; }
+.react-resizable-handle { z-index: 10; }
+
+/* ✅ FIX: Students cannot see or use resize handles */
+.student-grid .react-resizable-handle {
+  display: none !important;
+  pointer-events: none !important;
+}
+.student-grid .react-grid-item {
+  cursor: default !important;
+}
+
+/* Mobile: scrollable vertical stack */
+@media (max-width: 768px) {
+  .dash { overflow-y: auto; overflow-x: hidden; }
+  .react-grid-item { min-height: 320px; }
+}
+@media (max-width: 480px) {
+  .react-grid-item { min-height: 280px; }
+}
